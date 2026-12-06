@@ -30,6 +30,20 @@ The `Release` build has everything bundled, so the app works on its own without 
 
 **Free Apple ID note:** apps signed with a free account expire after 7 days. Just plug in and run step 5 again (your saved count is kept). A paid Apple Developer account ($99/year) extends this to a year.
 
+## Website version (stitch-counter.emeroconnor.com)
+
+The same app also runs as a website, deployed on Vercel using `vercel.json` (it runs `npx expo export --platform web` and serves `dist/`).
+
+One-time setup:
+
+1. In Vercel, **Add New → Project**, import `emeroconnor333/stitch-counter-app`, and deploy (leave the build settings as they are; `vercel.json` provides them).
+2. In the project, **Settings → Domains → Add** `stitch-counter.emeroconnor.com`. Vercel shows the DNS record to create.
+3. In Porkbun (DNS for emeroconnor.com), add that record: type **CNAME**, host **stitch-counter**, answer the value Vercel shows (e.g. `cname.vercel-dns.com` or a `…vercel-dns-017.com` address). Vercel issues the HTTPS certificate automatically once DNS resolves.
+
+Every push to `main` redeploys.
+
+On the iPhone, open the site in Safari and use **Share → Add to Home Screen**. It then opens full-screen like an app and keeps its count. (In a plain Safari tab, Safari may delete saved data after 7 days of using Safari without visiting the site.) Compared with the installed app, the website can't play sounds when the ringer switch is off, can't vibrate, and may let the screen go dark.
+
 ## Development
 
 ```bash
