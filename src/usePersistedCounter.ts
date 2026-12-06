@@ -18,6 +18,8 @@ export function usePersistedCounter() {
   const skipFirstSave = useRef(true);
 
   useEffect(() => {
+    // On the web, ask the browser not to evict saved data under storage pressure.
+    if (typeof navigator !== 'undefined') navigator.storage?.persist?.().catch(() => {});
     AsyncStorage.getItem(KEY)
       .then((raw) => {
         if (raw) setState({ ...initial, ...JSON.parse(raw) });
